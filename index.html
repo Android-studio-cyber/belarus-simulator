@@ -2,36 +2,78 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Симулятор Беларусь</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: system-ui, sans-serif;
-      background: #0f1a12;
-      color: #e8e8e8;
-    }
-    .placeholder {
-      text-align: center;
-    }
-    h1 {
-      font-size: 2rem;
-      margin: 0 0 0.5rem;
-    }
-    p {
-      color: #9fb3a4;
-      margin: 0;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Симулятор Беларусь — площадь Победы</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="placeholder">
-    <h1>🥔 Симулятор Беларусь</h1>
-    <p>Скоро здесь будет игра…</p>
+  <div id="app"></div>
+
+  <div id="hud" class="hidden">
+    <div id="count">🥔 0/12</div>
+    <button id="btnAuthors2" class="mini">Авторы</button>
+    <div id="hint">WASD — ходьба · мышь — осмотр · Shift — бег · Esc — курсор</div>
+    <div id="joy" class="hidden"><div id="joyKnob"></div></div>
   </div>
+
+  <div id="loading" class="overlay">
+    <div class="panel">
+      <h1>🥔 Симулятор Беларусь</h1>
+      <p id="loadmsg">Загружаем площадь Победы…</p>
+      <div class="bar"><div id="loadbar"></div></div>
+    </div>
+  </div>
+
+  <div id="start" class="overlay hidden">
+    <div class="panel">
+      <h1>🥔 Симулятор Беларусь</h1>
+      <p>Прогулка по настоящей площади Победы в Минске — поле построено
+        по карте OpenStreetMap, текстуры нарезаны из реальных фото.</p>
+      <p>Собери <b>12 бульб</b> вокруг обелиска, вечного огня и стел
+        городов-героев! 🚜</p>
+      <p class="small">ПК: WASD/стрелки + мышь, Shift — бег.
+        Телефон: джойстик слева, осмотр справа.</p>
+      <button id="btnPlay" class="big">Гулять!</button>
+      <div class="row">
+        <button id="btnAuthors">Авторы фото и карты</button>
+        <button id="btnReset">Сбросить прогресс</button>
+      </div>
+      <p class="small">© OpenStreetMap contributors · фото — Wikimedia Commons</p>
+    </div>
+  </div>
+
+  <div id="authors" class="overlay hidden">
+    <div class="panel">
+      <h2>Авторы и лицензии</h2>
+      <div id="creditsList"></div>
+      <button id="btnCloseAuthors">Закрыть</button>
+    </div>
+  </div>
+
+  <div id="win" class="overlay hidden">
+    <div class="panel">
+      <h1>🎉 Ура!</h1>
+      <p>Все 12 бульб собраны — Беларусь сыта! 🥔🚜</p>
+      <button id="btnWalk" class="big">Гулять дальше</button>
+      <button id="btnAgain">Собрать заново</button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="assets/tex1.js"></script>
+  <script src="assets/tex2.js"></script>
+  <script src="assets/tex3.js"></script>
+  <script src="assets/tex4.js"></script>
+  <script src="assets/tex5.js"></script>
+  <script src="assets/tex6.js"></script>
+  <script src="assets/tex7.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/setup.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/props.js"></script>
+  <script src="js/play.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
