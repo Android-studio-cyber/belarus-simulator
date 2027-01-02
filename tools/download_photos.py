@@ -113,6 +113,14 @@ def meta_and_download(cands):
 
 def main():
     cands = candidates()
+    # выбор из photos.json скачивается всегда: состав категорий «плывёт»,
+    # пересборка tex1..7 по зафиксированному выбору должна быть детерминированной
+    sel_path = os.path.join(ROOT, 'tools', 'photos.json')
+    if os.path.exists(sel_path):
+        with open(sel_path, encoding='utf-8') as f:
+            sel = json.load(f)
+        cands['selected'] = [e['title'] if isinstance(e, dict) else e
+                             for e in sel.values()]
     with open(os.path.join(ROOT, 'tools', 'photos_candidates.json'), 'w', encoding='utf-8') as f:
         json.dump(cands, f, ensure_ascii=False, indent=1)
     meta = meta_and_download(cands)
