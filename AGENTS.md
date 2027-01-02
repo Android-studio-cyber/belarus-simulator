@@ -35,7 +35,7 @@ data/osm.json               — геометрия поля из OSM
 data/credits.json           — авторы и лицензии фото
 tools/                      — скрипты сборки данных и текстур (Overpass, Commons, PIL)
 AGENTS.md / DEVLOG.md / CHATLOG.md — документация
-DEVLOG-2027-01-01.md        — архив журнала за 2027-01-01 (лимит пуша)
+DEVLOG-*.md (кроме DEVLOG.md) — архивы журнала по дням (лимит пуша)
 .github/workflows/pages.yml — автодеплой
 ```
 
