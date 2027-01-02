@@ -26,7 +26,9 @@
     foliage — `Green leaves`, `Foliage`;
     granite — `Granite textures`, `Polished granite`;
   - `list=geosearch` (gscoord=53.9086|27.5749, gsradius=600,
-    gsnamespace=6) — реальные фото площади Победы для фасадов.
+    gsnamespace=6) — реальные фото площади Победы для фасадов;
+  - плюс ВСЕГДА 7 фото, зафиксированных в `tools/photos.json`
+    (состав категорий «плывёт», пересборка должна быть детерминированной).
 - **Через что:** `python3 tools/download_photos.py`. ВАЖНО: запросы
   выполняются через **curl с явным User-Agent** — urllib в нашей среде
   получает `403 Too Many Reqs` (проверено 2027-01-02, сессия 6).
