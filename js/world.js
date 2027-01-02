@@ -52,13 +52,15 @@
       scene.add(new THREE.Mesh(BS.merge(paving), BS.mat('paving')));
 
     const zoneGe = { grass: [], park: [], garden: [], flowerbed: [] };
+    /* Разные высоты слоёв — перекрытия зон не дают z-fighting. */
+    const zoneY = { grass: 0.03, park: 0.035, garden: 0.04, flowerbed: 0.045 };
     for (const z of data.zones) {
       const sh = new THREE.Shape();
       z.p.forEach((p, i) => i ? sh.lineTo(p[0], -p[1])
         : sh.moveTo(p[0], -p[1]));
       const g = new THREE.ShapeGeometry(sh);
       g.rotateX(-Math.PI / 2);
-      g.translate(0, 0.03, 0);
+      g.translate(0, zoneY[z.k] || 0.03, 0);
       (zoneGe[z.k] || zoneGe.grass).push(g);
     }
     const zoneTint = { grass: 0x9fbf72, park: 0x8fb56a, garden: 0xa3c47c,
