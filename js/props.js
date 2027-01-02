@@ -6,7 +6,13 @@
     const c = document.createElement('canvas');
     c.width = 256; c.height = 64;
     const x = c.getContext('2d');
-    x.font = '600 26px system-ui, sans-serif';
+    /* Длинные имена («Брестская крепость») не влезают в 256px — уменьшаем. */
+    let size = 26;
+    x.font = '600 ' + size + 'px system-ui, sans-serif';
+    while (size > 11 && x.measureText(text).width > 246) {
+      size--;
+      x.font = '600 ' + size + 'px system-ui, sans-serif';
+    }
     x.textAlign = 'center'; x.textBaseline = 'middle';
     x.lineWidth = 5; x.strokeStyle = 'rgba(20,25,20,0.85)';
     x.strokeText(text, 128, 32);
