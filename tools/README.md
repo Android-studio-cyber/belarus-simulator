@@ -22,8 +22,8 @@
   - `list=categorymembers` (cmtype=file) по категориям:
     grass — `Grass textures`, `Lawns`;
     asphalt — `Asphalt textures`, `Asphalt concrete`;
-    paving — `Paving stones`, `Sidewalks`;
-    foliage — `Foliage`, `Tree leaves`;
+    paving — `Pavement textures`, `Paving stones`;
+    foliage — `Green leaves`, `Foliage`;
     granite — `Granite textures`, `Polished granite`;
   - `list=geosearch` (gscoord=53.9086|27.5749, gsradius=600,
     gsnamespace=6) — реальные фото площади Победы для фасадов.
@@ -34,6 +34,8 @@
   Миниатюры 640px (`iiurlwidth=640`) → `tools/photos_raw/`,
   автор/лицензия (`iiprop=url|extmetadata|mime`) → `tools/photos_meta.json`,
   список кандидатов → `tools/photos_candidates.json`.
+  Имена файлов — с хвостом-хэшем заголовка: кириллические имена иначе
+  схлопываются в одинаковые и затирают друг друга (баг сессии 6).
 - **Лицензии:** допускаются только Public domain / CC0 / CC BY / CC BY-SA
   (фильтр `OK_LICENSE` в скрипте; NC/ND нельзя — кроп это производная).
   Атрибуция обязательна → `data/credits.json` и оверлей «Авторы» в игре.
